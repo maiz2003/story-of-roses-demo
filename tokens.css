@@ -1,20 +1,16 @@
-/* درة حكاية ورد tokens. Yellow and green are the shop's logo, burgundy goes with its roses.
+/* درة حكاية ورد tokens. White page, one burgundy. The photos and the logo bring every other colour.
    Contrast ratios are WCAG 2.x against the surface named. */
 :root {
-  --wine: #4A1021;       /* page, and the action colour on paper: 14.2:1 */
-  --wine-2: #5C1B2E;     /* raised parts on the page */
-  --wine-3: #35091A;     /* order bar */
-  --wine-line: #7A3A4C;  /* hairlines on the page */
-  --wine-edge: #B98A90;  /* field edge on the page */
-  --on-wine: #F8F1E8;    /* text on the page, 13.5:1 */
-  --on-wine-2: #DEC7C3;  /* quiet text on the page, 9.4:1 */
-  --gold: #D9B45F;       /* the logo's yellow, softened: actions and hairlines on burgundy, 7.7:1 */
-  --paper: #FBF7F0;      /* the gift card: header and order sheet */
-  --paper-2: #F3EBDF;
-  --ink: #2A1A1C;
-  --ink-2: #6B5759;      /* 6.3:1 on paper */
-  --line: #E4D9CB;       /* hairlines only */
-  --field: #8F7D7C;      /* field edges, 3.6:1 on paper */
+  --wine: #5A1228;       /* the one colour: headings, buttons, order bar, 13:1 on white */
+  --wine-3: #3D0A1A;     /* top strip and footer */
+  --on-wine: #FFFFFF;
+  --on-wine-2: #E3CDD1;  /* quiet text on burgundy, 10:1 on the footer */
+  --paper: #FFFFFF;
+  --paper-2: #F8F2F1;    /* raised parts */
+  --ink: #241619;
+  --ink-2: #6B5759;      /* 6.6:1 on white */
+  --line: #E8DEDD;       /* hairlines only */
+  --field: #8F7D7C;      /* field edges, 3.9:1 on white */
   --rose: #B3162B;       /* errors only, always with an icon and words */
 
   --font: 'Almarai', Tahoma, sans-serif;

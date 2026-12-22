@@ -11,4 +11,5 @@ document.body.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" style=
   '<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A7.8 7.8 0 1 1 8.6 18.6z"/><path d="M9.2 9.3c.3 2.4 2.6 4.8 5.3 5.3l1.1-1.2-1.8-.9-.8.8c-1-.4-2-1.4-2.4-2.4l.8-.8-.9-1.8z" stroke-width="1.4"/></symbol>' +
   '<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="1.5"/><path d="M5 16V5.5A1.5 1.5 0 0 1 6.5 4H15"/></symbol>' +
   '<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v9H3zM14 9.5h3.5l3 3.2v2.8H14"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>' +
+  '<symbol id="i-bag" viewBox="0 0 24 24"><path d="M4.5 8.5h15l-1 11.5h-13z"/><path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></symbol>' +
   '</defs></svg>');
