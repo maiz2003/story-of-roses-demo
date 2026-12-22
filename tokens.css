@@ -1,26 +1,28 @@
-/* درة حكاية ورد tokens. Colours are sampled from the shop's own photos and logo.
+/* درة حكاية ورد tokens. Yellow and green are the shop's logo, burgundy goes with its roses.
    Contrast ratios are WCAG 2.x against the surface named. */
 :root {
-  --slate: #22272A;      /* page: the steel plinth and grey wall every bouquet is photographed on */
-  --slate-2: #333A3E;    /* raised parts and edges on the page */
-  --on-slate: #F3EFE8;   /* text on the page, 13:1 */
-  --on-slate-2: #C2BEB6; /* quiet text on the page, 8:1 */
-  --sun: #DEB330;        /* the logo's yellow: the one action colour. Ink on it 8:1 */
-  --leaf: #3D6854;       /* the logo's green: chosen and focused things on paper, 6:1 */
-  --paper: #FFFFFF;      /* the gift card: header and order sheet */
-  --paper-2: #F3F1EC;
-  --ink: #1F2624;
-  --ink-2: #59605C;      /* 6.4:1 on paper */
-  --line: #DEDAD2;       /* hairlines only */
-  --field: #85877F;      /* field edges, 3.6:1 on paper */
-  --rose: #A3162C;       /* the red ribbon. Errors only, always with an icon and words */
+  --wine: #4A1021;       /* page, and the action colour on paper: 14.2:1 */
+  --wine-2: #5C1B2E;     /* raised parts on the page */
+  --wine-3: #35091A;     /* order bar */
+  --wine-edge: #B98A90;  /* field edge on the page */
+  --on-wine: #F8F1E8;    /* text on the page, 13.5:1 */
+  --on-wine-2: #DEC7C3;  /* quiet text on the page, 9.4:1 */
+  --gold: #D9B45F;       /* the logo's yellow, softened: actions and hairlines on burgundy, 7.7:1 */
+  --paper: #FBF7F0;      /* the gift card: header and order sheet */
+  --paper-2: #F3EBDF;
+  --ink: #2A1A1C;
+  --ink-2: #6B5759;      /* 6.3:1 on paper */
+  --line: #E4D9CB;       /* hairlines only */
+  --field: #8F7D7C;      /* field edges, 3.6:1 on paper */
+  --rose: #B3162B;       /* errors only, always with an icon and words */
 
   --font: 'Almarai', Tahoma, sans-serif;
+  --font-head: 'Amiri', 'Almarai', serif;  /* headings, prices, the quote */
   --font-card: 'Lateef', 'Almarai', serif; /* the light naskh their printed cards use */
-  --t-xs: 13px; --t-sm: 14px; --t-md: 16px; --t-lg: 19px; --t-xl: 24px; --t-price: 28px;
-  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
-  --r: 6px;              /* near-square, like the card and the plinth */
-  --r-sheet: 14px;
+  --t-xs: 13px; --t-sm: 14px; --t-md: 16px; --t-lg: 19px; --t-h2: 26px; --t-xl: 30px; --t-price: 32px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 64px;
+  --r: 2px;              /* cut square, like the card */
+  --r-sheet: 4px;
   --tap: 48px;
   --ease: cubic-bezier(.23, 1, .32, 1);
 }
