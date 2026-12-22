@@ -25,18 +25,23 @@
 <div class="app">
   <header class="top">
     <h1><img src="img/logo.webp" alt="درة حكاية ورد" width="158" height="58"></h1>
-    <p><b id="status"></b>نسخة تجريبية</p>
   </header>
 
   <main>
-    <section aria-label="الباقات">
+    <div class="lead">
+      <p>شوف باقتك وكرتك قبل ما تطلب</p>
+      <small><b id="status"></b>نسخة تجريبية</small>
+    </div>
+
+    <section id="choose" aria-labelledby="h-pick">
       <div class="reel" id="reel" tabindex="0" role="group" aria-label="صور الباقات، اسحب للتنقل"></div>
-      <div class="picks" id="picks" role="group" aria-label="اختر الباقة"></div>
+      <h2 id="h-pick"><i class="no">1</i>اختر باقتك</h2>
+      <div class="picks" id="picks" role="group" aria-labelledby="h-pick"></div>
       <div class="pick" id="pick"></div>
     </section>
 
     <section class="card" aria-labelledby="h-card">
-      <h2 id="h-card" tabindex="-1">وش نكتب على الكرت؟</h2>
+      <h2 id="h-card" tabindex="-1"><i class="no">2</i>وش نكتب على الكرت؟</h2>
       <p>اكتب كلامك وشوفه على كرت المحل قبل ما تطلب.</p>
       <div class="scene" aria-hidden="true">
         <img src="img/card.webp" alt="" width="1000" height="1040" loading="lazy">
@@ -48,13 +53,24 @@
       </div>
     </section>
 
-    <section class="far" aria-labelledby="h-far">
-      <h2 id="h-far">تطلب من مدينة ثانية؟</h2>
-      <p>اختر الباقة واكتب الكرت من مكانك، ونوصلها للمستلم داخل تبوك.</p>
-      <figure>
-        <blockquote>طلبت منهم وانا من خارج المنطقة وماقصرو معاي التوصيل سريع والتنسيق رائع</blockquote>
-        <figcaption>محمد العنزي، من تقييمات قوقل</figcaption>
-      </figure>
+    <section class="part" aria-labelledby="h-get">
+      <h2 id="h-get"><i class="no">3</i>توصيل أو من المحل</h2>
+      <dl class="ways">
+        <div><dt>توصيل داخل تبوك</dt><dd>تختار اليوم والساعة، ونأكد لك الرسوم على الواتساب.</dd></div>
+        <div><dt>من المحل</dt><dd>شارع مسجد الوالدين، والباقة جاهزة على موعدك.</dd></div>
+        <div><dt>تطلب من مدينة ثانية؟</dt><dd>كل شي من جوالك، ونوصلها للمستلم داخل تبوك.</dd></div>
+      </dl>
+    </section>
+
+    <section class="part" aria-labelledby="h-send">
+      <h2 id="h-send"><i class="no">4</i>أرسل الطلب على الواتساب</h2>
+      <p>الطلب يوصلنا مكتوب: الباقة والسعر وكلام الكرت والموعد. وتقدر تطلب صورة الباقة والكرت قبل التوصيل.</p>
+      <button class="btn" id="start">اختر باقتك</button>
+    </section>
+
+    <section class="said" aria-label="تقييمات الزباين">
+      <blockquote>طلبت منهم وانا من خارج المنطقة وماقصرو معاي التوصيل سريع والتنسيق رائع</blockquote>
+      <p>محمد العنزي، من تقييمات قوقل</p>
     </section>
   </main>
 
@@ -118,7 +134,7 @@
   }
   function drawPick() {
     var it = ITEMS[cur], n = ORDER.qty(cart, it.id);
-    $('#pick').innerHTML = '<h2>' + it.name + '</h2><p>' + it.note + '</p><div class="row"><span class="price">' + it.o[0][1] + '<small>ريال</small></span>' +
+    $('#pick').innerHTML = '<h3>' + it.name + '</h3><p>' + it.note + '</p><div class="row"><span class="price">' + it.o[0][1] + '<small>ريال</small></span>' +
       (n ? '<div class="stepper" role="group" aria-label="العدد: ' + it.name + '"><button data-q="1" aria-label="زيّد ' + it.name + '">' + icon('i-plus') + '</button><output>' + n + '</output>' +
         '<button data-q="-1" aria-label="' + (n === 1 ? 'شيل ' : 'نقّص ') + it.name + '">' + icon(n === 1 ? 'i-close' : 'i-minus') + '</button></div>'
         : '<button class="btn" data-q="1" aria-label="اطلب ' + it.name + '">اطلب هذي الباقة</button>') + '</div>';
@@ -154,6 +170,7 @@
   function refresh() {
     var n = ORDER.count(cart);
     $('#open-cart').hidden = !n;
+    $('#start').hidden = !!n; // with a bouquet in, the order bar is the next step
     $('#bar-count').textContent = 'عدد الباقات: ' + n;
     $('#bar-total').textContent = ORDER.money(ORDER.total(cart, IDX));
   }
@@ -273,6 +290,7 @@
     if (t.dataset.pick) { pick(+t.dataset.pick); go(+t.dataset.pick); }
     else if (t.dataset.q) step(+t.dataset.q);
     else if (t.id === 'open-cart') checkout();
+    else if (t.id === 'start') { $('#choose').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('#pick .btn').focus({ preventScroll: true }); }
   });
 
   drawPicks(); drawPick(); drawCard();

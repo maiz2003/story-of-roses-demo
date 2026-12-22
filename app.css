@@ -12,25 +12,32 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* header: the top of their gift card */
-.top{background:var(--paper);color:var(--ink);text-align:center;padding:var(--s3) var(--s4) var(--s2)}
+.top{background:var(--paper);color:var(--ink);text-align:center;padding:var(--s2) var(--s4)}
 .top h1{line-height:0}
 .top img{width:158px;height:58px;mix-blend-mode:multiply}
-.top p{font-size:var(--t-xs);line-height:1.5;color:var(--ink-2);margin-top:var(--s1)}
-.top b{color:var(--wine)}
-.top b::after{content:"";display:inline-block;width:1px;height:10px;margin:0 10px;background:var(--gold)}
+
+/* the promise, then four numbered steps in the order people take them */
+.lead{text-align:center;padding:var(--s3) var(--s4)}
+.lead p{font:700 var(--t-h2)/1.4 var(--font-head)}
+.lead small{display:block;font-size:var(--t-xs);line-height:1.5;color:var(--on-wine-2)}
+.lead b{color:var(--on-wine)}
+.lead b::after{content:"";display:inline-block;width:1px;height:10px;margin:0 10px;background:var(--gold)}
+main h2{display:flex;align-items:center;gap:var(--s3);font-size:var(--t-h2);padding:0 var(--s4)}
+.no{flex:none;width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font:700 18px/1 var(--font-head)}
 
 /* the bouquets: one photo at a time, swiped or picked below */
 .reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .reel::-webkit-scrollbar{display:none}
 .reel:focus-visible{outline-offset:-3px}
-.reel img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:4/5;max-height:max(400px,calc(100svh - 430px));object-fit:cover;object-position:50% 20%;scroll-snap-align:center;scroll-snap-stop:always;display:block}
+.reel img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:4/5;max-height:max(360px,calc(100svh - 500px));object-fit:cover;object-position:50% 6%;scroll-snap-align:center;scroll-snap-stop:always;display:block}
+#h-pick{padding-top:var(--s4)}
 .picks{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2);padding:var(--s3) var(--s4) 0}
 .picks button{position:relative;border-radius:var(--r);line-height:0;opacity:.62;transition:opacity 160ms ease}
 .picks img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--r)}
 .picks [aria-pressed="true"]{opacity:1;box-shadow:0 0 0 3px var(--wine),0 0 0 4px var(--gold)}
 .picks .n{position:absolute;top:4px;inset-inline-start:4px;min-width:22px;height:22px;border-radius:11px;background:var(--gold);color:var(--ink);font:700 13px/22px var(--font);text-align:center}
 .pick{padding:var(--s4) var(--s4) 0}
-.pick h2{font-size:var(--t-xl)}
+.pick h3{font-size:var(--t-xl)}
 .pick p{color:var(--on-wine-2);font-size:var(--t-sm)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s2)}
 .price{font-family:var(--font-head);font-size:var(--t-price);font-weight:700;line-height:1.2;white-space:nowrap}
@@ -49,9 +56,7 @@ dialog .btn.ghost{background:transparent;color:var(--wine);box-shadow:inset 0 0 
 /* the card: their real one, with the customer's words on it */
 .card{margin-top:var(--s7);scroll-margin-top:var(--s4)}
 .card h2{outline:none}
-.card h2,.far h2{font-size:var(--t-h2);padding:0 var(--s4)}
-.card h2,.card>p,.far{text-align:center}
-.card>p{padding:0 var(--s4) var(--s4);font-size:var(--t-sm);color:var(--on-wine-2)}
+.card>p{padding:var(--s1) var(--s4) var(--s4);font-size:var(--t-sm);color:var(--on-wine-2)}
 .scene{position:relative;container-type:inline-size;aspect-ratio:500/520;overflow:hidden}
 .scene img{position:absolute;inset:0;width:100%;height:100%}
 /* the card's top-left corner, its size and its tilt, measured on the photo */
@@ -64,12 +69,19 @@ dialog .btn.ghost{background:transparent;color:var(--wine);box-shadow:inset 0 0 
 .write textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .write p{display:flex;justify-content:space-between;gap:var(--s3);font-size:var(--t-xs);color:var(--on-wine-2);margin-top:var(--s2)}
 
-/* ordering from another city */
-.far{margin-top:var(--s7)}
-.far>p{padding:var(--s1) var(--s4) 0;color:var(--on-wine-2)}
-.far figure{margin:var(--s5) var(--s4) 0;padding:var(--s5) var(--s2);border-block:1px solid var(--gold)}
-.far blockquote{font:400 23px/1.7 var(--font-head);text-wrap:balance}
-.far figcaption{font-size:var(--t-sm);color:var(--on-wine-2);margin-top:var(--s1)}
+/* delivery, sending, and one customer's words */
+.part{margin-top:var(--s7);padding-bottom:var(--s2)}
+.part>p{padding:var(--s2) var(--s4) var(--s5);color:var(--on-wine-2)}
+.part .btn{width:calc(100% - 2*var(--s4));margin:0 var(--s4)}
+.part [hidden]{display:none}
+.ways{margin:var(--s3) var(--s4) 0}
+.ways div{padding:var(--s4) 0;border-top:1px solid var(--wine-line)}
+.ways div:last-child{border-bottom:1px solid var(--wine-line)}
+.ways dt{font-weight:700}
+.ways dd{font-size:var(--t-sm);color:var(--on-wine-2)}
+.said{margin:var(--s6) var(--s4) 0;text-align:center;padding:var(--s5) var(--s2)}
+.said blockquote{font:400 23px/1.7 var(--font-head);text-wrap:balance}
+.said p{font-size:var(--t-sm);color:var(--on-wine-2);margin-top:var(--s1)}
 
 .foot{margin-top:var(--s7);padding:var(--s6) var(--s4) 104px;background:var(--wine-3);font-size:var(--t-sm);display:grid;gap:var(--s3)}
 .foot dl{display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s4)}

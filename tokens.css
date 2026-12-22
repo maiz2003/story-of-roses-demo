@@ -4,6 +4,7 @@
   --wine: #4A1021;       /* page, and the action colour on paper: 14.2:1 */
   --wine-2: #5C1B2E;     /* raised parts on the page */
   --wine-3: #35091A;     /* order bar */
+  --wine-line: #7A3A4C;  /* hairlines on the page */
   --wine-edge: #B98A90;  /* field edge on the page */
   --on-wine: #F8F1E8;    /* text on the page, 13.5:1 */
   --on-wine-2: #DEC7C3;  /* quiet text on the page, 9.4:1 */
