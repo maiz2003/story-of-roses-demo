@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<title>درة حكاية ورد، تبوك | اطلب باقتك على الواتساب (نسخة تجريبية)</title>
+<meta name="description" content="اختر باقتك من درة حكاية ورد في تبوك، واكتب كلامك وشوفه على الكرت، والطلب يوصل المحل على الواتساب.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://maiz2003.github.io/story-of-roses-demo/">
+<meta property="og:title" content="درة حكاية ورد، تبوك">
+<meta property="og:description" content="اختر باقتك واكتب كلامك على الكرت، والطلب يوصل على الواتساب. نسخة تجريبية">
+<meta property="og:image" content="https://maiz2003.github.io/story-of-roses-demo/img/share.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Lateef&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+<script src="menu.js"></script>
+<script src="order.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1><img src="img/logo.webp" alt="درة حكاية ورد" width="158" height="58"></h1>
+    <p><b id="status"></b>نسخة تجريبية</p>
+  </header>
+
+  <main>
+    <section aria-label="الباقات">
+      <div class="reel" id="reel" tabindex="0" role="group" aria-label="صور الباقات، اسحب للتنقل"></div>
+      <div class="picks" id="picks" role="group" aria-label="اختر الباقة"></div>
+      <div class="pick" id="pick"></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-card">
+      <h2 id="h-card" tabindex="-1">وش نكتب على الكرت؟</h2>
+      <p>اكتب كلامك وشوفه على كرت المحل قبل ما تطلب.</p>
+      <div class="scene" aria-hidden="true">
+        <img src="img/card.webp" alt="" width="1000" height="1040" loading="lazy">
+        <div class="sheet"><div class="words" id="words"></div></div>
+      </div>
+      <div class="write">
+        <textarea id="card" maxlength="120" rows="3" aria-labelledby="h-card" aria-describedby="card-hint" placeholder="مثل: كل عام وأنتِ بخير يا أمي"></textarea>
+        <p><span id="card-hint">نكتبه كما هو. وقّع باسمك إذا تبيه يظهر، أو اتركه فاضي إذا ما تبي كرت.</span><span id="left" aria-hidden="true"></span></p>
+      </div>
+    </section>
+
+    <section class="far" aria-labelledby="h-far">
+      <h2 id="h-far">تطلب من مدينة ثانية؟</h2>
+      <p>اختر الباقة واكتب الكرت من مكانك، ونوصلها للمستلم داخل تبوك.</p>
+      <figure>
+        <blockquote>طلبت منهم وانا من خارج المنطقة وماقصرو معاي التوصيل سريع والتنسيق رائع</blockquote>
+        <figcaption>محمد العنزي، من تقييمات قوقل</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><b>درة حكاية ورد</b><br>شارع مسجد الوالدين، تبوك</p>
+    <dl>
+      <dt>كل يوم</dt><dd>من 9 الصبح إلى 12 بالليل</dd>
+      <dt>الجمعة</dt><dd>من 1 الظهر إلى 12 بالليل</dd>
+    </dl>
+    <div class="links">
+      <a href="https://wa.me/966544057756" target="_blank" rel="noopener">واتساب <span dir="ltr">054 405 7756</span></a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=28.4321979,36.5661636&amp;query_place_id=ChIJrRraJg6zqRUROimftABJjN8" target="_blank" rel="noopener">الموقع على الخريطة</a>
+      <a href="https://www.instagram.com/thestoryofroses/" target="_blank" rel="noopener">انستقرام</a>
+      <a href="https://www.tiktok.com/@the.story632" target="_blank" rel="noopener">تيك توك</a>
+    </div>
+    <p class="quiet">نسخة تجريبية للعرض.</p>
+  </footer>
+
+  <button class="bar" id="open-cart" hidden>
+    <span class="sum"><span id="bar-count"></span><b id="bar-total"></b></span>
+    <span class="go">أكمل الطلب</span>
+  </button>
+</div>
+
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<p class="sr" id="live" role="status" aria-live="polite"></p>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var params = new URLSearchParams(location.search);
+  var IDX = ORDER.index(MENU);
+  var ITEMS = ORDER.visible(MENU).reduce(function (a, c) { return a.concat(c.items); }, []);
+  var cart = [], cur = 0;
+  var blank = function () { return { type: 'delivery', card: '', name: '', to: '', toPhone: '', district: '', day: 0, time: '', photo: true, notes: '' }; };
+  var form = blank();
+  var sheet = $('#sheet'), reel = $('#reel'), area = $('#card');
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var icon = function (id) { return '<svg class="i" aria-hidden="true"><use href="#' + id + '"/></svg>'; };
+  // image paths go through SRC, so the page can also be packed into one file
+  var src = function (n) { return (window.SRC && SRC[n]) || 'img/' + n + '.webp'; };
+
+  // Tabuk clock (Riyadh time); ?at=2026-12-24T19:00 fixes it for screenshots. Read again each time the order opens.
+  var N, ST;
+  function tick() {
+    N = ORDER.now(params.has('at') ? new Date(params.get('at') + ':00+03:00') : new Date());
+    ST = ORDER.status(N.day, N.min);
+    $('#status').textContent = ST.open ? 'مفتوح إلى ' + ORDER.spoken(ST.close) : 'مقفل، نفتح ' + ORDER.spoken(ST.opens);
+  }
+  tick();
+
+  // ---- the bouquets
+  reel.innerHTML = ITEMS.map(function (it, i) {
+    return '<img src="' + src(it.img) + '" alt="' + it.name + ': ' + it.note + '" width="900" height="1200"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + '>';
+  }).join('');
+  function drawPicks() {
+    $('#picks').innerHTML = ITEMS.map(function (it, i) {
+      var n = ORDER.qty(cart, it.id);
+      return '<button data-pick="' + i + '" aria-pressed="' + (i === cur) + '" aria-label="' + it.name + (n ? '، في الطلب: ' + n : '') + '"><img src="' + src(it.img + '-s') + '" alt="" width="88" height="88">' + (n ? '<span class="n">' + n + '</span>' : '') + '</button>';
+    }).join('');
+  }
+  function drawPick() {
+    var it = ITEMS[cur], n = ORDER.qty(cart, it.id);
+    $('#pick').innerHTML = '<h2>' + it.name + '</h2><p>' + it.note + '</p><div class="row"><span class="price">' + it.o[0][1] + '<small>ريال</small></span>' +
+      (n ? '<div class="stepper" role="group" aria-label="العدد: ' + it.name + '"><button data-q="1" aria-label="زيّد ' + it.name + '">' + icon('i-plus') + '</button><output>' + n + '</output>' +
+        '<button data-q="-1" aria-label="' + (n === 1 ? 'شيل ' : 'نقّص ') + it.name + '">' + icon(n === 1 ? 'i-close' : 'i-minus') + '</button></div>'
+        : '<button class="btn" data-q="1" aria-label="اطلب ' + it.name + '">اطلب هذي الباقة</button>') + '</div>';
+  }
+  function pick(i) {
+    if (i === cur) return;
+    cur = i;
+    $('#picks').querySelectorAll('button').forEach(function (b, k) { b.setAttribute('aria-pressed', k === i); });
+    drawPick();
+  }
+  function go(i, now) {
+    var a = reel.children;
+    reel.scrollTo({ left: a[i].offsetLeft - a[0].offsetLeft, behavior: now || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  var settle;
+  reel.addEventListener('scroll', function () { // swiped: the photo that comes to rest is the chosen one
+    clearTimeout(settle);
+    settle = setTimeout(function () { pick(Math.min(ITEMS.length - 1, Math.round(Math.abs(reel.scrollLeft) / reel.clientWidth))); }, 90);
+  }, { passive: true });
+  addEventListener('resize', function () { go(cur, true); fit(); });
+
+  function step(d) {
+    var it = ITEMS[cur], n = ORDER.qty(cart, it.id) + d, first = !cart.length;
+    cart = ORDER.setQty(ORDER.add(cart, it.id, 0, 0), it.id, 0, n);
+    drawPick(); drawPicks(); refresh();
+    ($('#pick [data-q="' + d + '"]') || $('#pick [data-q]')).focus({ preventScroll: true });
+    if (first && !form.card) { // the first bouquet is in: the card is the next step
+      $('#h-card').focus({ preventScroll: true });
+      $('.card').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+    $('#live').textContent = (n ? it.name + ': ' + n + ' في الطلب' : 'انشالت: ' + it.name) + '. المجموع ' + ORDER.money(ORDER.total(cart, IDX));
+  }
+  function refresh() {
+    var n = ORDER.count(cart);
+    $('#open-cart').hidden = !n;
+    $('#bar-count').textContent = 'عدد الباقات: ' + n;
+    $('#bar-total').textContent = ORDER.money(ORDER.total(cart, IDX));
+  }
+
+  // ---- the card: the words shrink until they fit between the logo and the gold heart
+  var words = $('#words');
+  function fit() {
+    for (var s = 7.4; s >= 3; s -= .2) {
+      words.style.fontSize = s + 'cqw';
+      if (words.scrollHeight <= words.clientHeight + 1) break;
+    }
+  }
+  function drawCard() {
+    var t = form.card.trim();
+    words.textContent = t || 'كلامك هنا';
+    words.classList.toggle('empty', !t);
+    $('#left').textContent = form.card.length + '/120';
+    fit();
+  }
+  area.addEventListener('input', function () {
+    var lines = area.value.split('\n');
+    if (lines.length > 6) area.value = lines.slice(0, 6).join('\n') + ' ' + lines.slice(6).join(' '); // the card has room for 6 lines
+    form.card = area.value; drawCard();
+  });
+  document.fonts.ready.then(fit);
+  document.fonts.addEventListener('loadingdone', fit);
+
+  // ---- sheet
+  function show(html) { sheet.innerHTML = html; if (!sheet.open) sheet.showModal(); $('.sh-body', sheet).scrollTop = 0; $('#sheet-title').focus(); }
+  function head(title) {
+    return '<div class="sh-head"><h2 id="sheet-title" tabindex="-1">' + title + '</h2><button class="icon-btn" data-close aria-label="سكّر">' + icon('i-close') + '</button></div>';
+  }
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
+  sheet.addEventListener('close', function () { sheet.oninput = sheet.onchange = sheet.act = null; });
+
+  function checkout(errors) {
+    errors = errors || {};
+    tick();
+    var sched = ORDER.schedule(N), d = sched[form.day] || sched[0];
+    if (d.slots.indexOf(form.time) < 0) form.time = d.slots[0];
+    var del = form.type === 'delivery';
+    var inv = function (k) { return errors[k] ? ' aria-invalid="true" aria-describedby="e-' + k + '"' : ''; };
+    var field = function (k, label, control) {
+      return '<div class="field"><label><span>' + label + '</span>' + control + '</label>' + (errors[k] ? '<p class="err" id="e-' + k + '">' + icon('i-alert') + errors[k] + '</p>' : '') + '</div>';
+    };
+    var text = function (k, label, more) { return field(k, label, '<input name="' + k + '" maxlength="40" value="' + esc(form[k]) + '"' + (more || '') + inv(k) + '>'); };
+    var radio = function (v, label) { return '<label><input type="radio" name="type" value="' + v + '"' + (form.type === v ? ' checked' : '') + '>' + label + '</label>'; };
+    var times = function (dd) { return dd.slots.map(function (s) { return '<option' + (s === form.time ? ' selected' : '') + '>' + s + '</option>'; }).join(''); };
+    show(head('طلبك') + '<div class="sh-body">' +
+      cart.map(function (l) {
+        var it = IDX[l.id], p = it.o[l.oi][1];
+        return '<div class="line"><img src="' + src(it.img + '-s') + '" alt=""><div><b>' + ORDER.lineName(it, l.oi) + '</b><small>' + l.qty + ' × ' + p + '</small></div><span class="sub">' + ORDER.money(l.qty * p) + '</span></div>';
+      }).join('') +
+      '<div class="total"><span>مجموع الباقات</span><span>' + ORDER.money(ORDER.total(cart, IDX)) + '</span></div>' +
+      '<div class="mine">' + (form.card.trim() ? '<q>' + esc(form.card.trim()) + '</q>' : '<span>بدون كرت</span>') + '<button data-card>' + (form.card.trim() ? 'عدّل الكرت' : 'اكتب كرت') + '</button></div>' +
+      '<form id="f" novalidate>' +
+      text('name', 'اسمك (للمحل، ما ينكتب على الكرت)', ' autocomplete="name"') +
+      '<h3 class="sec">كيف تستلمون الباقة؟</h3>' +
+      '<fieldset class="choice"><legend class="sr">طريقة الاستلام</legend>' + radio('delivery', 'توصيل') + radio('pickup', 'من المحل') + '</fieldset>' +
+      '<p class="info">' + icon(del ? 'i-truck' : 'i-pin') + '<span>' + (del ? 'نوصل داخل تبوك، ورسوم التوصيل نأكدها لك على الواتساب.' : 'شارع مسجد الوالدين، تبوك.') + '</span></p>' +
+      (del ? text('to', 'اسم المستلم') + field('toPhone', 'جوال المستلم', '<input name="toPhone" type="tel" inputmode="tel" autocomplete="off" maxlength="20" value="' + esc(form.toPhone) + '"' + inv('toPhone') + '>') + text('district', 'الحي في تبوك') : '') +
+      '<div class="two">' + field('day', 'اليوم', '<select name="day">' + sched.map(function (x, i) { return '<option value="' + i + '"' + (x === d ? ' selected' : '') + '>' + x.label + '</option>'; }).join('') + '</select>') +
+      field('time', 'الساعة', '<select name="time" id="time"' + inv('time') + '>' + times(d) + '</select>') + '</div>' +
+      (ST.open ? '' : '<p class="info">' + icon('i-clock') + '<span>المحل مقفل الحين ويفتح ' + ORDER.spoken(ST.opens) + '. أرسل طلبك ونرد عليك أول ما نفتح.</span></p>') +
+      '<label class="sw"><span>أبي صورة الباقة والكرت قبل ' + (del ? 'التوصيل' : 'الاستلام') + '</span><input type="checkbox" role="switch" name="photo"' + (form.photo ? ' checked' : '') + '></label>' +
+      field('notes', 'ملاحظات (اختياري)', '<textarea name="notes" maxlength="300" rows="2">' + esc(form.notes) + '</textarea>') +
+      '</form></div><div class="sh-foot"><button class="btn" data-send>' + icon('i-chat') + 'أرسل الطلب على الواتساب</button></div>');
+    $('#f').onsubmit = function (e) { e.preventDefault(); send(); }; // the keyboard's Go key
+    sheet.oninput = function (e) {
+      var k = e.target.name; if (!(k in form) || k === 'type' || k === 'day') return;
+      form[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+      if (e.target.getAttribute('aria-invalid')) { e.target.removeAttribute('aria-invalid'); e.target.removeAttribute('aria-describedby'); var x = $('#e-' + k); if (x) x.remove(); }
+    };
+    sheet.onchange = function (e) {
+      if (e.target.name === 'type') {
+        var top = $('.sh-body', sheet).scrollTop;
+        form.type = e.target.value; checkout();
+        $('.sh-body', sheet).scrollTop = top; $('input[name="type"]:checked', sheet).focus();
+      }
+      if (e.target.name === 'day') { form.day = +e.target.value; form.time = sched[form.day].slots[0]; $('#time').innerHTML = times(sched[form.day]); }
+    };
+    function send() {
+      var dd = sched[form.day] || sched[0];
+      var f = Object.assign({}, form, { day: dd.label === dd.full ? dd.full : dd.label + ' (' + dd.full + ')' });
+      var e = ORDER.validate(f);
+      if (Object.keys(e).length) { checkout(e); $('[aria-invalid]', sheet).focus(); return; }
+      var msg = ORDER.message(cart, IDX, f), link = ORDER.waLink(msg);
+      var w = window.open(link, '_blank'); if (!w) location.href = link;
+      done(msg, link);
+    }
+    sheet.act = function (t) {
+      if (t.hasAttribute('data-send')) send();
+      if (t.hasAttribute('data-card')) { sheet.close(); area.focus({ preventScroll: true }); $('.card').scrollIntoView(); }
+    };
+  }
+
+  function done(msg, link) {
+    show(head('باقي خطوة') + '<div class="sh-body"><div class="done"><img src="' + src('logo') + '" alt="">' +
+      '<h3>اضغط إرسال في الواتساب</h3><p>فتحنا لك المحادثة ورسالة طلبك مكتوبة فيها. إذا أرسلتها نرد عليك ونأكد الموعد.</p>' +
+      '<a class="btn" href="' + link + '" target="_blank" rel="noopener">' + icon('i-chat') + 'افتح الواتساب مرة ثانية</a>' +
+      '<button class="btn ghost" data-copy>' + icon('i-copy') + '<span>انسخ رسالة الطلب</span></button>' +
+      '<button class="btn ghost" data-new>ابدأ طلب جديد</button></div></div>');
+    sheet.act = function (t) {
+      var said = function (x) { return function () { t.lastChild.textContent = x; }; };
+      if (t.hasAttribute('data-copy')) {
+        if (navigator.clipboard) navigator.clipboard.writeText(msg).then(said('انتسخت الرسالة'), said('ما قدرنا ننسخها، افتح الواتساب'));
+        else said('ما قدرنا ننسخها، افتح الواتساب')();
+      }
+      if (t.hasAttribute('data-new')) { cart = []; form = blank(); area.value = ''; sheet.close(); drawPick(); drawPicks(); drawCard(); refresh(); scrollTo(0, 0); }
+    };
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('button, a');
+    if (!t) return;
+    if (sheet.contains(t)) return t.hasAttribute('data-close') ? sheet.close() : sheet.act && sheet.act(t);
+    if (t.dataset.pick) { pick(+t.dataset.pick); go(+t.dataset.pick); }
+    else if (t.dataset.q) step(+t.dataset.q);
+    else if (t.id === 'open-cart') checkout();
+  });
+
+  drawPicks(); drawPick(); drawCard();
+
+  // ?shot= : fixed states for screenshots (&bottom=1 scrolls the sheet)
+  var shot = params.get('shot');
+  if (shot) {
+    var put = function (t) { area.value = form.card = t; drawCard(); };
+    if (shot !== 'pink') { cart = [{ id: 'red-roses', oi: 0, qty: 1 }]; drawPick(); drawPicks(); refresh(); }
+    if (shot === 'pink') { pick(3); go(3, true); }
+    if (/checkout|pickup|card|done/.test(shot)) { put('كل عام وأنتِ بخير يا أمي\nالله يخليك لنا\nريم'); Object.assign(form, { name: 'ريم', to: 'أم فهد', toPhone: '0551234567', district: 'المروج' }); }
+    if (shot === 'long') put('يا أغلى الناس، كل سنة وأنتِ بخير وصحة وسعادة، وعقبال مية سنة وأنتِ منورة حياتنا كلها. نحبك كثير، من كل العائلة لك');
+    if (/^(card|blank|long)$/.test(shot)) $('.card').scrollIntoView();
+    if (shot === 'foot') scrollTo(0, 1e5);
+    if (shot === 'checkout') checkout();
+    if (shot === 'pickup') { form.type = 'pickup'; checkout(); }
+    if (shot === 'errors') { checkout(ORDER.validate(form)); $('[aria-invalid]', sheet).focus(); }
+    if (shot === 'done') done('', ORDER.waLink(''));
+    if (params.get('bottom') && sheet.open) $('.sh-body', sheet).scrollTop = 1e5;
+  }
+})();
+</script>
+<script src="marks.js"></script>
+</body>
+</html>
